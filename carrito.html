@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrito - Fashion Chic</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div id="navbar-placeholder"></div>
+    <div style="height: 76px;"></div>
+
+    <main>
+        <section class="hero-carrito py-5" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+            <div class="container text-center text-white py-5">
+                <h1 class="display-3 fw-bold"><i class="bi bi-cart4"></i> Mi Carrito</h1>
+                <p class="lead">Revisa tus productos</p>
+            </div>
+        </section>
+
+        <div id="carrito-vacio" class="container text-center py-5 d-none">
+            <i class="bi bi-emoji-frown" style="font-size:5rem"></i>
+            <h3>Carrito vacío</h3>
+            <a href="productos.html" class="btn btn-danger btn-lg rounded-pill mt-3">Ver Productos</a>
+        </div>
+
+        <div id="carrito-lleno" class="container py-4 d-none">
+            <div class="row">
+                <div class="col-lg-8">
+                    <div class="card border-0 shadow-sm rounded-4">
+                        <div class="table-responsive">
+                            <table class="table table-hover mb-0">
+                                <thead class="bg-danger text-white"><tr><th>Producto</th><th>Detalles</th><th>Cantidad</th><th>Subtotal</th><th></th></tr></thead>
+                                <tbody id="carrito-tbody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="card border-0 shadow-sm rounded-4 sticky-top" style="top:100px">
+                        <div class="card-body p-4">
+                            <h5>Resumen</h5>
+                            <hr>
+                            <div class="d-flex justify-content-between"><span>Total:</span><strong class="fs-4 text-danger" id="total-carrito">Bs 0</strong></div>
+                            <button class="btn btn-danger w-100 rounded-pill mt-3" onclick="procederPago()">Pagar</button>
+                            <button class="btn btn-outline-danger w-100 rounded-pill mt-2" onclick="vaciarCarrito()">Vaciar</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div class="modal fade" id="pagoModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content rounded-4">
+                <div class="modal-body text-center p-4">
+                    <i class="bi bi-check-circle-fill text-success" style="font-size:4rem"></i>
+                    <h4 class="mt-3">¡Compra exitosa!</h4>
+                    <button class="btn btn-danger rounded-pill mt-3" data-bs-dismiss="modal" onclick="finalizarCompra()">Continuar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="footer-placeholder"></div>
+    <div id="toast-container" class="position-fixed bottom-0 end-0 p-3" style="z-index:1100"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        function actualizarSubtotal(){ const total=typeof calcularTotal==='function'?calcularTotal():0; document.getElementById('subtotal-carrito')&&(document.getElementById('subtotal-carrito').textContent=`Bs ${total.toFixed(2)}`); }
+        const originalRenderizar=typeof renderizarCarrito==='function'?renderizarCarrito:null;
+        if(originalRenderizar){
+            renderizarCarrito=function(){ originalRenderizar(); actualizarSubtotal(); const tbody=document.getElementById('carrito-tbody'); if(tbody&&carrito&&carrito.length){ const rows=tbody.querySelectorAll('tr'); rows.forEach((row,i)=>{ const item=carrito[i]; if(item&&row.cells[1]) row.cells[1].innerHTML=`<div><strong>${item.nombre}</strong><br><small>Talla:${item.talla}</small><br><small>Color:${item.color}</small></div>`; }); } };
+        }
+        function procederPago(){ if(carrito&&carrito.length===0){ if(typeof mostrarToast==='function') mostrarToast("Carrito vacío","warning"); return; } new bootstrap.Modal(document.getElementById('pagoModal')).show(); }
+        function finalizarCompra(){ if(typeof vaciarCarrito==='function') vaciarCarrito(); if(typeof mostrarToast==='function') mostrarToast("¡Gracias por tu compra!","success"); }
+        document.addEventListener('DOMContentLoaded',function(){
+            fetch('components/navbar.html').then(r=>r.text()).then(d=>{document.getElementById('navbar-placeholder').innerHTML=d; if(typeof actualizarContadorCarrito==='function') actualizarContadorCarrito();});
+            fetch('components/footer.html').then(r=>r.text()).then(d=>{document.getElementById('footer-placeholder').innerHTML=d; const a=document.getElementById('año-actual'); if(a) a.textContent=new Date().getFullYear();});
+            if(typeof renderizarCarrito==='function') renderizarCarrito();
+        });
+    </script>
+</body>
+</html>

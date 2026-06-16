@@ -1,0 +1,442 @@
+$primary-color: #dc3545;
+$primary-dark: #c82333;
+$primary-light: #ff6b8b;
+$secondary-color: #2d2d2d;
+$dark-color: #1a1a1a;
+$light-color: #f8f9fa;
+$gray-color: #6c757d;
+$white: #ffffff;
+$black: #000000;
+
+$font-family: 'Poppins', sans-serif;
+
+$transition-normal: all 0.3s ease;
+$transition-slow: all 0.5s ease;
+$shadow-sm: 0 2px 15px rgba(0,0,0,0.08);
+$shadow-md: 0 20px 40px rgba(0,0,0,0.15);
+$shadow-lg: 0 10px 30px rgba(0,0,0,0.1);
+
+$border-radius-lg: 20px;
+$border-radius-md: 15px;
+$border-radius-sm: 8px;
+
+
+@mixin gradient-primary {
+    background: linear-gradient(135deg, $primary-color, $primary-light);
+}
+
+@mixin gradient-dark {
+    background: linear-gradient(135deg, $dark-color, lighten($dark-color, 10%));
+}
+
+@mixin flex-center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+@mixin responsive($breakpoint) {
+    @if $breakpoint == mobile {
+        @media (max-width: 576px) { @content; }
+    }
+    @if $breakpoint == tablet {
+        @media (max-width: 768px) { @content; }
+    }
+    @if $breakpoint == desktop {
+        @media (max-width: 991px) { @content; }
+    }
+}
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: $font-family;
+    overflow-x: hidden;
+    background-color: $white;
+}
+
+
+.navbar {
+    background-color: $white !important;
+    box-shadow: $shadow-sm;
+    padding: 12px 0;
+    transition: $transition-normal;
+
+    &-brand {
+        @include gradient-primary;
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        font-weight: 700;
+    }
+
+    &-toggler {
+        border: none;
+    }
+}
+
+.nav-link {
+    color: $secondary-color !important;
+    transition: $transition-normal;
+    margin: 0 5px;
+    border-radius: $border-radius-sm;
+    padding: 8px 16px !important;
+    font-weight: 500;
+
+    &:hover {
+        color: $primary-color !important;
+        background-color: $light-color;
+    }
+
+    &.active {
+        color: $primary-color !important;
+        font-weight: 600;
+        border-bottom: 2px solid $primary-color;
+    }
+}
+
+
+.btn-primary-custom {
+    @include gradient-primary;
+    border: none;
+    color: $white;
+    padding: 10px 25px;
+    border-radius: 30px;
+    font-weight: 600;
+    transition: $transition-normal;
+
+    &:hover {
+        transform: scale(1.05);
+        box-shadow: 0 5px 15px rgba($primary-color, 0.4);
+        color: $white;
+    }
+}
+
+.btn-outline-custom {
+    border: 2px solid $primary-color;
+    background: transparent;
+    color: $primary-color;
+    padding: 8px 20px;
+    border-radius: 30px;
+    font-weight: 600;
+    transition: $transition-normal;
+
+    &:hover {
+        background: $primary-color;
+        color: $white;
+        transform: translateY(-2px);
+    }
+}
+
+.btn-danger {
+    @include gradient-primary;
+    border: none;
+    transition: $transition-normal;
+
+    &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba($primary-color, 0.4);
+    }
+}
+
+
+.carousel {
+    &-item {
+        height: 500px;
+
+        img {
+            object-fit: cover;
+            height: 100%;
+        }
+    }
+
+    &-caption {
+        background: linear-gradient(90deg, rgba(0,0,0,0.6), transparent);
+        border-radius: $border-radius-lg;
+        padding: 2rem;
+        bottom: 20%;
+
+        h1 {
+            font-size: 3rem;
+            font-weight: 700;
+        }
+    }
+}
+
+
+.product-card {
+    border: none;
+    border-radius: $border-radius-lg;
+    overflow: hidden;
+    transition: $transition-normal;
+    background: $white;
+    cursor: pointer;
+
+    &:hover {
+        transform: translateY(-10px);
+        box-shadow: $shadow-md;
+
+        img {
+            transform: scale(1.05);
+        }
+    }
+
+    img {
+        transition: $transition-slow;
+        height: 280px;
+        object-fit: cover;
+    }
+
+    .card-body {
+        padding: 1.5rem;
+    }
+
+    .card-title {
+        font-weight: 600;
+    }
+
+    .price {
+        color: $primary-color;
+        font-size: 1.4rem;
+        font-weight: 700;
+    }
+}
+
+
+.category-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: $border-radius-lg;
+    cursor: pointer;
+    aspect-ratio: 1 / 0.8;
+
+    img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: $transition-slow;
+    }
+
+    &:hover img {
+        transform: scale(1.1);
+    }
+}
+
+.category-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(0deg, rgba(0,0,0,0.8), transparent);
+    color: $white;
+    padding: 2rem;
+    text-align: center;
+
+    h3 {
+        margin-bottom: 1rem;
+        font-size: 1.5rem;
+    }
+}
+
+
+.benefits-section {
+    background: linear-gradient(135deg, $light-color 0%, darken($light-color, 5%));
+}
+
+.benefit-card {
+    padding: 1.5rem;
+    transition: $transition-normal;
+    border-radius: $border-radius-lg;
+    background: $white;
+    text-align: center;
+
+    &:hover {
+        transform: translateY(-5px);
+        box-shadow: $shadow-lg;
+    }
+
+    i {
+        color: $primary-color;
+        font-size: 3rem;
+    }
+}
+
+
+.gallery-item {
+    cursor: pointer;
+    overflow: hidden;
+    border-radius: $border-radius-md;
+    transition: $transition-normal;
+
+    img {
+        transition: $transition-slow;
+        width: 100%;
+        height: 250px;
+        object-fit: cover;
+    }
+
+    &:hover img {
+        transform: scale(1.08);
+    }
+
+    .overlay {
+        background: linear-gradient(0deg, rgba(0,0,0,0.8), transparent);
+        transform: translateY(100%);
+        transition: $transition-normal;
+    }
+
+    &:hover .overlay {
+        transform: translateY(0);
+    }
+}
+
+
+.table-custom {
+    background: $white;
+    border-radius: $border-radius-lg;
+    overflow: hidden;
+
+    thead {
+        background: $primary-color;
+        color: $white;
+    }
+}
+
+
+.footer {
+    background: $dark-color;
+    color: $white;
+    padding: 3rem 0 1rem;
+    margin-top: 4rem;
+
+    a {
+        transition: $transition-normal;
+        
+        &:hover {
+            color: $primary-color !important;
+        }
+    }
+}
+
+.section-title {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    position: relative;
+    display: inline-block;
+
+    &::after {
+        content: '';
+        position: absolute;
+        bottom: -10px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 60px;
+        height: 3px;
+        background: $primary-color;
+        border-radius: 3px;
+    }
+}
+
+.section-subtitle {
+    color: $gray-color;
+    font-size: 1rem;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in-up {
+    animation: fadeInUp 0.6s ease-out;
+
+    &.visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.newsletter-section {
+    @include gradient-primary;
+    color: $white;
+
+    input {
+        border: none;
+        padding: 0.8rem 1.5rem;
+    }
+}
+
+@include responsive(tablet) {
+    .carousel-item {
+        height: 350px;
+    }
+
+    .carousel-caption h1 {
+        font-size: 1.5rem;
+    }
+
+    .category-card {
+        aspect-ratio: 1 / 0.6;
+    }
+
+    .category-overlay h3 {
+        font-size: 1.2rem;
+    }
+
+    .section-title {
+        font-size: 1.5rem;
+    }
+
+    .gallery-item img {
+        height: 180px;
+    }
+}
+
+@include responsive(desktop) {
+    .navbar-collapse {
+        background-color: $white;
+        padding: 15px;
+        border-radius: $border-radius-md;
+        margin-top: 10px;
+        box-shadow: $shadow-sm;
+    }
+
+    .nav-link {
+        text-align: center;
+        margin: 5px 0;
+    }
+}
+
+@include responsive(mobile) {
+    .carousel-item {
+        height: 300px;
+    }
+
+    .carousel-caption .lead {
+        font-size: 0.9rem;
+    }
+
+    .benefit-card {
+        padding: 1rem;
+
+        i {
+            font-size: 1.8rem;
+        }
+    }
+
+    .product-card img {
+        height: 200px;
+    }
+}
